@@ -1,0 +1,239 @@
+:root {
+  --pink: #e91e8c;
+  --pink-light: #fce4f1;
+  --blue: #1e3a8a;
+  --blue-light: #dce7fa;
+  --red: #d62839;
+  --red-light: #fbe1e3;
+  --dark: #2b2438;
+  --gray: #6b6473;
+  --bg: #f7f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  width: 230px;
+  background: linear-gradient(180deg, var(--blue), #14265c);
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navbar h1 {
+  font-size: 22px;
+  margin: 0 0 4px 0;
+}
+
+.navbar .tagline {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-bottom: 24px;
+}
+
+.navbar a {
+  display: block;
+  color: #e9eefb;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.navbar a.active,
+.navbar a:hover {
+  background: var(--pink);
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 32px 40px;
+  max-width: 1100px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+/* Stat cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 10px rgba(43, 36, 56, 0.06);
+  border-left: 5px solid var(--pink);
+}
+
+.stat-card.blue { border-left-color: var(--blue); }
+.stat-card.red { border-left-color: var(--red); }
+
+.stat-card .label {
+  font-size: 12px;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stat-card .value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--dark);
+}
+
+/* Cards / panels */
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(43, 36, 56, 0.06);
+  margin-bottom: 24px;
+}
+
+.panel h3 {
+  margin-top: 0;
+  color: var(--blue);
+}
+
+/* Alert */
+.alert {
+  background: var(--red-light);
+  border: 1px solid #f3b8bd;
+  color: var(--red);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: var(--pink);
+  color: white;
+  text-align: left;
+  padding: 10px 12px;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:nth-child(even) td {
+  background: #faf9fd;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge.low { background: var(--red-light); color: var(--red); }
+.badge.ok { background: #e1f6ea; color: #1a8a4a; }
+.badge.masuk { background: var(--blue-light); color: var(--blue); }
+.badge.keluar { background: var(--red-light); color: var(--red); }
+.badge.jual { background: var(--pink-light); color: var(--pink); }
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  display: block;
+  margin-bottom: 4px;
+}
+
+input, select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+button.primary {
+  background: linear-gradient(90deg, var(--pink), var(--red));
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button.primary:hover {
+  opacity: 0.92;
+}
+
+button.secondary {
+  background: var(--blue-light);
+  color: var(--blue);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.msg-success {
+  color: #1a8a4a;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.msg-error {
+  color: var(--red);
+  font-size: 13px;
+  margin-top: 8px;
+}
